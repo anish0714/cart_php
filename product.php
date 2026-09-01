@@ -4,7 +4,10 @@ require('connection.php');
 $result = array();
 $productId = isset($_GET['productid']) ? $_GET['productid'] : '';
 if($productId){
-	$query = mysqli_query($link,"SELECT * FROM product WHERE id = '$productId' ");
+	$stmt = mysqli_prepare($link, "SELECT * FROM product WHERE id = ?");
+	mysqli_stmt_bind_param($stmt, "s", $productId);
+	mysqli_stmt_execute($stmt);
+	$query = mysqli_stmt_get_result($stmt);
 	if(mysqli_num_rows($query)){
 		$result['status'] = 'success';
 		$result['data'] = mysqli_fetch_assoc($query);

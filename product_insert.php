@@ -8,7 +8,9 @@ if(isset($input['description']) && isset($input['image']) && isset($input['price
 	$image = $input['image'];
 	$price = $input['price'];
 	$shipping = $input['shipping'];
-	mysqli_query($link,"INSERT INTO product(description,image,price,shipping) VALUES('$description','$image',$price,$shipping)");
+	$stmt = mysqli_prepare($link, "INSERT INTO product(description,image,price,shipping) VALUES(?,?,?,?)");
+	mysqli_stmt_bind_param($stmt, "ssdd", $description, $image, $price, $shipping);
+	mysqli_stmt_execute($stmt);
 	$result['status'] = 'success';
 	$result['message'] = 'Inserted Successfully';
 }

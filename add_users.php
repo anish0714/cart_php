@@ -8,7 +8,10 @@ if(isset($input['email']) && isset($input['password']) && isset($input['username
 	$password = $input['password'];	
 	$username = $input['username'];
 	$address = $input['address'];
-	mysqli_query($link,"INSERT INTO user(email,password,username,address,phistory) VALUES('$email','$password','$username','$address' , '')");
+	$passwordHash = password_hash($password, PASSWORD_DEFAULT);
+	$stmt = mysqli_prepare($link, "INSERT INTO user(email,password,username,address,phistory) VALUES(?,?,?,?,'')");
+	mysqli_stmt_bind_param($stmt, "ssss", $email, $passwordHash, $username, $address);
+	mysqli_stmt_execute($stmt);
 	$result['status'] = 'success';
 	$result['message'] = 'Inserted Successfully';
 }

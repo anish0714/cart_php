@@ -9,7 +9,9 @@ if(isset($input['product']) && isset($input['user']) && isset($input['rating']) 
 	$product = $input['product'];
 	$image = $input['image'];
 	$comment = $input['comment'];
-	mysqli_query($link,"INSERT INTO comment(user,rating,product,image,comment) VALUES('$user','$rating','$product','$image','$comment')");
+	$stmt = mysqli_prepare($link, "INSERT INTO comment(user,rating,product,image,comment) VALUES(?,?,?,?,?)");
+	mysqli_stmt_bind_param($stmt, "sssss", $user, $rating, $product, $image, $comment);
+	mysqli_stmt_execute($stmt);
 	$result['status'] = 'success';
 	$result['message'] = 'Inserted Successfully';
 }
