@@ -7,7 +7,9 @@ if(isset($input['products']) && isset($input['user']) && isset($input['quantitie
 	$user = $input['user'];
 	$quantities = $input['quantities'];
 	$products = $input['products'];
-	mysqli_query($link,"INSERT INTO cart(user,quantities,products) VALUES('$user','$quantities','$products')");
+	$stmt = mysqli_prepare($link, "INSERT INTO cart(user,quantities,products) VALUES(?,?,?)");
+	mysqli_stmt_bind_param($stmt, "sss", $user, $quantities, $products);
+	mysqli_stmt_execute($stmt);
 	$result['status'] = 'success';
 	$result['message'] = 'Inserted Successfully';
 }

@@ -4,7 +4,10 @@ require('connection.php');
 $result = array();
 $userId = isset($_GET['userid']) ? $_GET['userid'] : '';
 if($userId){
-	$query = mysqli_query($link,"SELECT * FROM cart WHERE user = '$userId' ");
+	$stmt = mysqli_prepare($link, "SELECT * FROM cart WHERE user = ?");
+	mysqli_stmt_bind_param($stmt, "s", $userId);
+	mysqli_stmt_execute($stmt);
+	$query = mysqli_stmt_get_result($stmt);
 	if(mysqli_num_rows($query)){
 		$result['status'] = 'success';
 		$result['data'] = mysqli_fetch_assoc($query);
